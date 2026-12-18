@@ -102,23 +102,6 @@ logger:
 api:
 #  encryption:
 #    key: "xxxx"
-ota:
-  - platform: esphome
-    password: ${ota_password}
-
-wifi:
-  ssid: ${wifi_ssid}
-  password: ${wifi_password}
-  min_auth_mode: WPA2
-  manual_ip:
-    static_ip: ${ip}
-    gateway: ${gateway}
-    subnet: 255.255.255.0
-
-  # Enable fallback hotspot (captive portal)
-  ap:
-    ssid: "${friendly_name} AP"
-    password: ${wifi_ap_password}
 
 # esp32_ble_tracker / bluetooth_proxy / web_server son opcionales y viven en
 # common/ble_tracker.yaml, bluetooth_proxy.yaml, web_server.yaml. Se habilitan
