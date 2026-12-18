@@ -86,7 +86,7 @@ esphome:
 esp32:
   board: esp32dev
   framework:
-    type: arduino #esp-idf
+    type: esp-idf
 
 # Copia vendorizada en components/tx_ultimate_touch (ver ese folder para el
 # origen/licencia). Se usa "local" en vez de "git" para no depender de que el
