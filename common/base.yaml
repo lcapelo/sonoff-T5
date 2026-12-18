@@ -333,9 +333,9 @@ button:
     entity_category: diagnostic
 
 light:
-  - platform: neopixelbus
-    type: GRB
-    variant: WS2812
+  - platform: esp32_rmt_led_strip
+    chipset: WS2812
+    channel_colors: GRB
     pin: ${status_led_pin}
     num_leds: 1
     name: "NeoPixel 13"
@@ -353,9 +353,9 @@ light:
   #   .........................
   #   15-----------------------8
   #   ----14-13-12-11-10-9----
-  - platform: neopixelbus
-    type: GRB
-    variant: WS2812
+  - platform: esp32_rmt_led_strip
+    chipset: WS2812
+    channel_colors: GRB
     pin: ${ambient_led_pin}
     num_leds: ${ambient_led_count}
     name: "Luz Ambiente"
