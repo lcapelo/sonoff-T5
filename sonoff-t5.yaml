@@ -32,6 +32,24 @@ substitutions:
   # latitude: "-34.603722°"
   # longitude: "-58.381592°"
 
+wifi:
+  ssid: ${wifi_ssid}
+  password: ${wifi_password}
+  min_auth_mode: WPA2
+  manual_ip:
+    static_ip: ${ip}
+    gateway: ${gateway}
+    subnet: 255.255.255.0
+
+  # Enable fallback hotspot (captive portal)
+  ap:
+    ssid: "${friendly_name} AP"
+    password: ${wifi_ap_password}
+
+ota:
+  - platform: esphome
+    password: ${ota_password}
+
 packages:
   base: !include common/base.yaml
   channels: !include common/channels_${relay_count}.yaml
