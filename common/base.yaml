@@ -102,24 +102,23 @@ logger:
 api:
 #  encryption:
 #    key: "xxxx"
-
 ota:
   - platform: esphome
-    password: !secret ota_password
+    password: ${ota_password}
 
 wifi:
-  ssid: !secret wifi_ssid
-  password: !secret wifi_password
+  ssid: ${wifi_ssid}
+  password: ${wifi_password}
   min_auth_mode: WPA2
   manual_ip:
     static_ip: ${ip}
     gateway: ${gateway}
     subnet: 255.255.255.0
 
-  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  # Enable fallback hotspot (captive portal)
   ap:
     ssid: "${friendly_name} AP"
-    password: !secret wifi_ap_password
+    password: ${wifi_ap_password}
 
 # esp32_ble_tracker / bluetooth_proxy / web_server son opcionales y viven en
 # common/ble_tracker.yaml, bluetooth_proxy.yaml, web_server.yaml. Se habilitan
@@ -334,9 +333,9 @@ button:
     entity_category: diagnostic
 
 light:
-  - platform: neopixelbus
-    type: GRB
-    variant: WS2812
+  - platform: esp32_rmt_led_strip
+    chipset: WS2812
+    channel_colors: GRB
     pin: ${status_led_pin}
     num_leds: 1
     name: "NeoPixel 13"
@@ -354,9 +353,9 @@ light:
   #   .........................
   #   15-----------------------8
   #   ----14-13-12-11-10-9----
-  - platform: neopixelbus
-    type: GRB
-    variant: WS2812
+  - platform: esp32_rmt_led_strip
+    chipset: WS2812
+    channel_colors: GRB
     pin: ${ambient_led_pin}
     num_leds: ${ambient_led_count}
     name: "Luz Ambiente"
