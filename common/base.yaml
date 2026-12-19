@@ -296,6 +296,13 @@ switch:
     internal: true
     restore_mode: ALWAYS_ON
 
+  # Amplificador de audio: el pin debe quedar en alto para que el parlante suene.
+  - platform: gpio
+    id: audio_pa_power
+    pin: ${audio_mute_pin}
+    internal: true
+    restore_mode: ALWAYS_ON
+
 button:
   ###--- Restart ---###
   - platform: restart
