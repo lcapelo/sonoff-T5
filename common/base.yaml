@@ -196,6 +196,9 @@ tx_ultimate_touch:
     - globals.set:
         id: long_press_fired
         value: "false"
+    # Guarda si la luz ambiente estaba encendida ANTES del toque: el full touch
+    # alterna segun ese estado, porque el long press ya la pudo haber encendido.
+    - script.execute: save_ambient_state
     - script.execute: led_on_touch
     - script.execute: long_press_watch
     - lambda: >
@@ -597,7 +600,7 @@ script:
     then:
       - if:
           condition:
-            light.is_on: rgb_light
+            lambda: "return id(ambient_was_on);"
           then:
             - light.turn_off: rgb_light
           else:
