@@ -23,6 +23,12 @@ substitutions:
   visual_feedback: "true"
 
   touch_color: "{0,0,100}" # azul: flash al soltar un toque corto, y del full-touch
+
+  # Color por defecto de la luz ambiente al encenderla con el full touch.
+  # Cada canal va de 0.0 a 1.0. Por defecto: naranja calido.
+  ambient_default_red: "1.0"
+  ambient_default_green: "0.4"
+  ambient_default_blue: "0.0"
   touch_time: 1s # cuanto dura encendido ese flash
 
   long_press_color: "{100,0,0}" # rojo: se mantiene prendido mientras se sostiene
@@ -351,6 +357,12 @@ light:
     use_psram: false
     default_transition_length: 0s
     effects:
+      # Nightly: todos los LEDs en naranja calido al 50 % de brillo.
+      - addressable_lambda:
+          name: "Nightly"
+          update_interval: 1s
+          lambda: |-
+            it.all() = Color(128, 55, 10);
       - addressable_rainbow:
           name: "rainbow fast"
           speed: 50
@@ -565,33 +577,24 @@ script:
             - delay: !lambda "return (uint32_t) id(swipe_time_ms);"
             - script.execute: restore_ambient_state
 
+  # Full touch: alterna la luz ambiente. Si esta apagada, la enciende con el
+  # color de ambient_default_*; si esta encendida, la apaga.
   - id: led_on_full_touch
     mode: restart
     then:
       - if:
           condition:
-            lambda: "return ${visual_feedback};"
+            light.is_on: rgb_light
           then:
-            - globals.set:
-                id: flash_led_from
-                value: !lambda "return 0;"
-            - globals.set:
-                id: flash_led_to
-                value: !lambda "return ${ambient_led_count} - 1;"
-            - globals.set:
-                id: flash_led_from2
-                value: !lambda "return -1;"
-            - globals.set:
-                id: flash_use_long_press_color
-                value: "false"
-            - script.execute: save_ambient_state
+            - light.turn_off: rgb_light
+          else:
             - light.turn_on:
                 id: rgb_light
                 effect: "None"
-            - light.turn_on:
-                id: rgb_light
-                effect: "Segment Flash"
-            - delay: ${touch_time}
-            - script.execute: restore_ambient_state
+                red: ${ambient_default_red}
+                green: ${ambient_default_green}
+                blue: ${ambient_default_blue}
+                brightness: 1.0
+                state: true
   # refresh_nightlight (automatizacion por sol) vive en common/nightlight_auto.yaml,
   # actualmente sin efecto -- ver comentario en ese archivo.
