@@ -24,7 +24,7 @@ substitutions:
 
   touch_color: "{0,0,100}" # azul: flash al soltar un toque corto, y del full-touch
 
-  ambient_default_color: "{100,40,0}" # naranja calido: color de la luz ambiente al encenderla por full-touch
+  ambient_default_color: "{230,160,50}" # naranja calido (0-255): color de la luz ambiente al encenderla por full-touch
   touch_time: 1s # cuanto dura encendido ese flash
 
   long_press_color: "{100,0,0}" # rojo: se mantiene prendido mientras se sostiene
@@ -357,12 +357,12 @@ light:
     use_psram: false
     default_transition_length: 0s
     effects:
-      # Nightly: todos los LEDs en naranja calido al 50 % de brillo.
+      # Nightly: todos los LEDs en naranja calido (230,160,50) al 70 % de brillo.
       - addressable_lambda:
           name: "Nightly"
           update_interval: 1s
           lambda: |-
-            it.all() = Color(128, 55, 10);
+            it.all() = Color(161, 112, 35);
       - addressable_rainbow:
           name: "rainbow fast"
           speed: 50
@@ -591,9 +591,9 @@ script:
             - light.turn_on:
                 id: rgb_light
                 effect: "None"
-                red: !lambda "return id(ambient_default_color)[0] / 100.0f;"
-                green: !lambda "return id(ambient_default_color)[1] / 100.0f;"
-                blue: !lambda "return id(ambient_default_color)[2] / 100.0f;"
+                red: !lambda "return id(ambient_default_color)[0] / 255.0f;"
+                green: !lambda "return id(ambient_default_color)[1] / 255.0f;"
+                blue: !lambda "return id(ambient_default_color)[2] / 255.0f;"
                 brightness: 1.0
                 state: true
   # refresh_nightlight (automatizacion por sol) vive en common/nightlight_auto.yaml,
