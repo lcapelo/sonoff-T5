@@ -20,7 +20,7 @@ substitutions:
   # Activa/desactiva el aviso visual (flash en la tira) al tocar/soltar, swipe
   # y long-press. En "false", tocar/soltar sigue conmutando el rele y avisando
   # a HA exactamente igual, solo se salta por completo la parte de LEDs.
-  visual_feedback: "true"
+  visual_feedback: "false"
 
   touch_color: "{0,0,100}" # azul: flash al soltar un toque corto, y del full-touch
 
