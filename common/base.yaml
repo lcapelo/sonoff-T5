@@ -24,11 +24,7 @@ substitutions:
 
   touch_color: "{0,0,100}" # azul: flash al soltar un toque corto, y del full-touch
 
-  # Color por defecto de la luz ambiente al encenderla con el full touch.
-  # Cada canal va de 0.0 a 1.0. Por defecto: naranja calido.
-  ambient_default_red: "1.0"
-  ambient_default_green: "0.4"
-  ambient_default_blue: "0.0"
+  ambient_default_color: "{100,40,0}" # naranja calido: color de la luz ambiente al encenderla por full-touch
   touch_time: 1s # cuanto dura encendido ese flash
 
   long_press_color: "{100,0,0}" # rojo: se mantiene prendido mientras se sostiene
@@ -142,6 +138,10 @@ globals:
     type: int[3]
     restore_value: no
     initial_value: ${touch_color}
+  - id: ambient_default_color
+    type: int[3]
+    restore_value: false
+    initial_value: ${ambient_default_color}
   - id: long_press_color
     type: int[3]
     restore_value: no
@@ -591,9 +591,9 @@ script:
             - light.turn_on:
                 id: rgb_light
                 effect: "None"
-                red: ${ambient_default_red}
-                green: ${ambient_default_green}
-                blue: ${ambient_default_blue}
+                red: !lambda "return id(ambient_default_color)[0] / 100.0f;"
+                green: !lambda "return id(ambient_default_color)[1] / 100.0f;"
+                blue: !lambda "return id(ambient_default_color)[2] / 100.0f;"
                 brightness: 1.0
                 state: true
   # refresh_nightlight (automatizacion por sol) vive en common/nightlight_auto.yaml,
