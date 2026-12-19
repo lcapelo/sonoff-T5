@@ -327,6 +327,7 @@ light:
     num_leds: 1
     name: "NeoPixel 13"
     internal: true
+    use_psram: false
 
   # Layout real del anillo de 32 LEDs del T5 US, visto de FRENTE (mirado desde
   # atras se ve reflejado izquierda-derecha), usado para calibrar los
@@ -347,6 +348,7 @@ light:
     num_leds: ${ambient_led_count}
     name: "Luz Ambiente"
     id: rgb_light
+    use_psram: false
     default_transition_length: 0s
     effects:
       - addressable_rainbow:
@@ -486,6 +488,8 @@ media_player:
   - platform: speaker
     id: media_out
     name: "Speaker"
+    # Sin PSRAM en este módulo: el buffer por defecto (1 MB) da ESP_ERR_NO_MEM.
+    buffer_size: 32000
     announcement_pipeline:
       speaker: audio_speaker
 
