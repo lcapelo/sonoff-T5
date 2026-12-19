@@ -97,6 +97,7 @@ script:
             - globals.set:
                 id: flash_use_long_press_color
                 value: "true"
+      - script.execute: ambient_on_long_press
       - switch.turn_on: vibra
 
   - id: handle_release

@@ -579,6 +579,19 @@ script:
 
   # Full touch: alterna la luz ambiente. Si esta apagada, la enciende con el
   # color de ambient_default_*; si esta encendida, la apaga.
+  # Long touch (cualquier tecla): enciende la luz ambiente con ambient_default_color.
+  - id: ambient_on_long_press
+    mode: restart
+    then:
+      - light.turn_on:
+          id: rgb_light
+          effect: "None"
+          red: !lambda "return id(ambient_default_color)[0] / 255.0f;"
+          green: !lambda "return id(ambient_default_color)[1] / 255.0f;"
+          blue: !lambda "return id(ambient_default_color)[2] / 255.0f;"
+          brightness: 1.0
+          state: true
+
   - id: led_on_full_touch
     mode: restart
     then:
